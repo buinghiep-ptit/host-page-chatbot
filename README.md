@@ -15,6 +15,9 @@ VITE_TENANT_ID=demo-tenant-0001
 ```
 
 - `VITE_APP_CHATBOT_URL` — URL app chatbot widget (dev: `localhost:9000`).
+  Chỉ gồm scheme+host+port, **không** có path/dấu `/` cuối: relay trong
+  `index.html` so sánh nó với `event.origin` (luôn là origin) và dùng làm
+  `targetOrigin` cho `postMessage` — có path sẽ làm rớt message âm thầm.
 - `VITE_TENANT_ID` — tenantId set cứng mà host truyền xuống iframe.
 
 ## Chạy

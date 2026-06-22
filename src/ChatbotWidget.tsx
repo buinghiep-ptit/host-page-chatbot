@@ -14,12 +14,12 @@ export function ChatbotWidget() {
   return (
     <div id="chatbot-root">
       <div className="chatbot-dialog">
-        <iframe src={dialogSrc} title="chatbot" frameBorder={0} scrolling="no" />
+        <iframe src={dialogSrc} title="Chatbot dialog" frameBorder={0} scrolling="no" />
       </div>
       <div className="chatbot-bubble">
         <iframe
           src={bubbleSrc}
-          title="chatbot"
+          title="Chatbot bubble"
           style={{ display: 'none' }}
           frameBorder={0}
           scrolling="no"
