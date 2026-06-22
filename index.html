@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host Demo — Chatbot Embed</title>
+
+    <script>
+      window.addEventListener('message', function (event) {
+        if (event.origin !== '%VITE_APP_CHATBOT_URL%') return;
+
+        const message = event.data;
+        const chatIframe = document.querySelector('.chatbot-dialog')?.querySelector('iframe');
+
+        const bubbleIframe = document.querySelector('.chatbot-bubble')?.querySelector('iframe');
+
+        const targetFrame =
+          message.target === 'chat-frame' ? chatIframe?.contentWindow : bubbleIframe?.contentWindow;
+
+        if (chatIframe && bubbleIframe) {
+          switch (message.type) {
+            case 'INIT_CHAT':
+              setTimeout(function () {
+                bubbleIframe.style.display = 'block';
+              }, 1000);
+              setTimeout(function () {
+                bubbleIframe.style.width = '80px';
+              }, 6000);
+              break;
+            case 'TOGGLE_CHAT':
+              if (message.isOpen) {
+                chatIframe.classList.remove('chat-dialog-out');
+                chatIframe.classList.add('chat-dialog-in');
+                chatIframe.style.display = 'block';
+              } else {
+                chatIframe.classList.remove('chat-dialog-in');
+                chatIframe.classList.add('chat-dialog-out');
+              }
+              break;
+
+            case 'MAXIMIZE_CHAT':
+              bubbleIframe.style.width = '800px';
+              chatIframe.style.width = '800px';
+              break;
+
+            case 'MINIMIZE_CHAT':
+              bubbleIframe.style.width = '392px';
+              chatIframe.style.width = '392px';
+              break;
+
+            default:
+              break;
+          }
+        }
+
+        if (targetFrame) {
+          targetFrame.postMessage(message, '%VITE_APP_CHATBOT_URL%');
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
