@@ -4,12 +4,12 @@ import './chatbot-widget.css';
 export function ChatbotWidget() {
   const { chatbotUrl, tenantId } = config;
 
+  if (!tenantId) return null;
+
   const dialogSrc =
     `${chatbotUrl}/ai-agent/sdk/?tenant_id=${encodeURIComponent(tenantId)}` +
     `&isCustomBotInfo=true&isAllowExpandBot=true&isStream=true`;
   const bubbleSrc = `${chatbotUrl}/ai-agent/sdk/bubble`;
-
-  if (!tenantId) return null;
 
   return (
     <div id="chatbot-root">
