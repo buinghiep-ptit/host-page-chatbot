@@ -1,0 +1,45 @@
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #1a1a2e;
+}
+
+body {
+  margin: 0;
+  background: #f4f5fb;
+}
+
+.host-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: #1a1a2e;
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.host-header .badge {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.host-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.host-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.host-card h2 {
+  margin-top: 0;
+}
